@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>100 Beautiful Formulas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Space+Grotesk:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' },
+  startup: { typeset: false }
+};
+</script>
+<script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+:root{
+  --bg1:#faf5ff; --bg2:#eef4ff; --bg3:#fff0f6;
+  --ink:#3a3550; --soft:#7d7593;
+  --card:#ffffff; --line:rgba(120,100,160,.12);
+  --accent:#8b6fd6; --accent2:#ff8fab;
+  --cardAccent:#8b6fd6;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:'Space Grotesk',system-ui,sans-serif;color:var(--ink);
+  background:
+    radial-gradient(130% 90% at 15% 0%, var(--bg3) 0%, transparent 45%),
+    radial-gradient(120% 80% at 90% 10%, var(--bg2) 0%, transparent 50%),
+    linear-gradient(180deg, var(--bg1) 0%, #ffffff 100%);
+  background-attachment:fixed;min-height:100vh;
+  padding:max(22px,env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom));
+  overflow-x:hidden;
+}
+.wrap{max-width:560px;margin:0 auto;}
+.eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.32em;
+  text-transform:uppercase;color:var(--accent);text-align:center;margin-bottom:10px;}
+h1{font-family:'Fraunces',serif;font-weight:600;font-size:34px;line-height:1.1;
+  text-align:center;margin:0 0 6px;letter-spacing:-.01em;}
+h1 em{font-style:italic;color:var(--accent2);}
+.sub{text-align:center;color:var(--soft);font-size:14px;margin:0 0 18px;}
+.modes{display:flex;gap:6px;justify-content:center;background:rgba(139,111,214,.08);
+  border-radius:99px;padding:4px;max-width:240px;margin:0 auto 16px;}
+.mode{flex:1;border:none;background:none;font-family:'Space Mono',monospace;font-size:12px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--soft);padding:9px 0;border-radius:99px;cursor:pointer;transition:.2s;}
+.mode.on{background:#fff;color:var(--accent);box-shadow:0 4px 12px -4px rgba(80,50,140,.3);}
+.progwrap{max-width:320px;margin:0 auto 4px;}
+.progmeta{display:flex;justify-content:space-between;font-family:'Space Mono',monospace;
+  font-size:11px;color:var(--soft);margin-bottom:6px;}
+.track{height:6px;background:rgba(139,111,214,.12);border-radius:99px;overflow:hidden;}
+.fill{height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .45s cubic-bezier(.4,.1,.2,1);}
+.tags{display:flex;gap:8px;overflow-x:auto;padding:18px 2px 8px;scrollbar-width:none;}
+.tags::-webkit-scrollbar{display:none;}
+.tag{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--soft);
+  padding:8px 15px;border-radius:99px;font-family:'Space Mono',monospace;font-size:12.5px;
+  cursor:pointer;transition:.2s;white-space:nowrap;}
+.tag.on{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 6px 18px -8px var(--accent);}
+.stage{perspective:1600px;margin:14px auto 0;height:440px;max-width:380px;}
+.card{position:relative;width:100%;height:100%;transform-style:preserve-3d;
+  transition:transform .65s cubic-bezier(.34,.12,.2,1);cursor:pointer;}
+.card.flip{transform:rotateY(180deg);}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:28px;padding:26px;display:flex;flex-direction:column;
+  background:var(--card);border:1px solid var(--line);
+  box-shadow:0 30px 70px -34px rgba(80,50,140,.45),0 2px 6px rgba(80,50,140,.05);
+  transition:background .4s ease;}
+.front{align-items:center;justify-content:center;text-align:center;}
+.back{transform:rotateY(180deg);
+  background:linear-gradient(168deg,#fffafc 0%,#fff5fa 100%);overflow-y:auto;}
+.toprow{position:absolute;top:22px;left:24px;right:24px;display:flex;
+  justify-content:space-between;align-items:center;}
+.idx{font-family:'Space Mono',monospace;font-size:13px;color:var(--cardAccent);}
+.pill{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.16em;
+  text-transform:uppercase;color:#fff;background:var(--cardAccent);
+  padding:4px 11px;border-radius:99px;}
+.math{font-size:23px;color:var(--ink);margin:8px 0;min-height:60px;
+  display:flex;align-items:center;justify-content:center;width:100%;}
+.ctitle{font-family:'Fraunces',serif;font-style:italic;font-size:19px;color:var(--cardAccent);margin-top:18px;}
+.tap{position:absolute;bottom:20px;left:0;right:0;font-family:'Space Mono',monospace;
+  font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#bcaed6;text-align:center;}
+.badge{position:absolute;bottom:46px;left:0;right:0;text-align:center;
+  font-family:'Space Mono',monospace;font-size:11px;color:var(--accent2);letter-spacing:.1em;}
+.back h2{font-family:'Fraunces',serif;font-weight:600;font-size:20px;margin:6px 0 4px;color:var(--accent2);}
+.back .mini{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--soft);margin-bottom:14px;}
+.label{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--accent);margin:14px 0 5px;}
+.back p{font-size:15.5px;line-height:1.55;margin:0;color:var(--ink);}
+.back .story{color:var(--soft);font-size:14.5px;}
+.wlink{display:inline-block;margin-top:18px;font-family:'Space Mono',monospace;font-size:12.5px;
+  letter-spacing:.04em;color:var(--cardAccent);text-decoration:none;
+  border:1.5px solid var(--cardAccent);border-radius:99px;padding:8px 16px;
+  align-self:flex-start;transition:.18s;}
+.wlink:active{transform:scale(.96);}
+/* quiz */
+.quizq{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--soft);margin-bottom:6px;}
+.options{display:flex;flex-direction:column;gap:9px;width:100%;margin-top:18px;}
+.opt{width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;
+  border-radius:14px;padding:13px 15px;font-family:'Space Grotesk';font-size:14.5px;
+  color:var(--ink);cursor:pointer;transition:.18s;line-height:1.3;}
+.opt:active{transform:scale(.98);}
+.opt.correct{background:#e6faf0;border-color:#3fb98a;color:#1f7a55;font-weight:600;}
+.opt.wrong{background:#fff0f3;border-color:#ff8fab;color:#c2426a;}
+.opt.dim{opacity:.5;}
+.quizfeed{margin-top:14px;text-align:center;font-family:'Space Mono',monospace;
+  font-size:12px;letter-spacing:.05em;min-height:18px;}
+.controls{display:flex;align-items:center;gap:12px;max-width:380px;margin:24px auto 0;}
+.nav{width:56px;height:56px;flex:0 0 auto;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--accent);font-size:26px;cursor:pointer;
+  box-shadow:0 8px 20px -10px rgba(80,50,140,.4);transition:.15s;}
+.nav:active{transform:scale(.92);}
+.know{flex:1;height:56px;border-radius:18px;border:1.5px solid var(--accent2);
+  background:#fff;color:var(--accent2);font-family:'Space Grotesk';font-weight:600;
+  font-size:15px;cursor:pointer;transition:.2s;}
+.know.on{background:var(--accent2);color:#fff;border-color:var(--accent2);}
+.counter{text-align:center;margin-top:16px;font-family:'Space Mono',monospace;
+  font-size:11px;letter-spacing:.14em;color:var(--soft);}
+.score{text-align:center;margin-top:6px;font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);}
+.shuffle{display:block;margin:12px auto 0;background:none;border:none;
+  font-family:'Space Mono',monospace;font-size:12px;color:var(--accent);
+  text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+button:focus-visible,.card:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px;}
+@media (prefers-reduced-motion:reduce){.card{transition:none;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">one hundred · eternal · equations</div>
+  <h1>The most <em>beautiful</em><br>formulas in mathematics</h1>
+  <p class="sub" id="sub">Tap a card for the story · swipe to move on</p>
+  <div class="modes">
+    <button class="mode on" id="mStudy">Study</button>
+    <button class="mode" id="mQuiz">Quiz</button>
+  </div>
+  <div class="progwrap">
+    <div class="progmeta"><span id="pct">0 reviewed</span><span id="tot">of 100</span></div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+  </div>
+  <div class="tags" id="tags"></div>
+
+  <!-- STUDY -->
+  <div id="studyView">
+    <div class="stage">
+      <div class="card" id="card" tabindex="0" role="button" aria-label="Flip the card">
+        <div class="face front" id="front">
+          <div class="toprow"><span class="idx" id="idx">01</span><span class="pill" id="pill">—</span></div>
+          <div class="ctitle" id="ctitle"></div>
+          <div class="math" id="math"></div>
+          <div class="badge" id="badge"></div>
+          <div class="tap">tap for the story</div>
+        </div>
+        <div class="face back">
+          <h2 id="btitle"></h2>
+          <div class="mini" id="bmini"></div>
+          <div class="label">What it says</div>
+          <p id="bdesc"></p>
+          <div class="label">History</div>
+          <p class="story" id="bstory"></p>
+          <a class="wlink" id="bwiki" href="#" target="_blank" rel="noopener">Read on Wikipedia ↗</a>
+          <div class="tap">tap to flip back</div>
+        </div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="nav" id="prev" aria-label="Previous">‹</button>
+      <button class="know" id="know">Mark reviewed</button>
+      <button class="nav" id="next" aria-label="Next">›</button>
+    </div>
+    <div class="counter" id="counter"></div>
+    <button class="shuffle" id="shuffle">↻ shuffle the deck</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quizView" style="display:none;">
+    <div class="stage" style="height:auto;perspective:none;">
+      <div class="face front" id="qcard" style="position:relative;min-height:440px;">
+        <div class="toprow"><span class="idx" id="qidx">01</span><span class="pill" id="qpill">—</span></div>
+        <div class="quizq" id="qprompt" style="margin-top:48px;">Which formula is this?</div>
+        <div class="math" id="qmath" style="margin-bottom:6px;"></div>
+        <div class="options" id="qoptions"></div>
+        <div class="quizfeed" id="qfeed"></div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="nav" id="qnext" aria-label="Next" style="margin:0 auto;">›</button>
+    </div>
+    <div class="score" id="qscore"></div>
+    <div class="counter" id="qcounter"></div>
+    <button class="shuffle" id="qshuffle">↻ new questions</button>
+  </div>
+</div>
+<script>
+// 100 formulas, English. tex = LaTeX for MathJax.
+const FORMULAS = [
+  {id:1,title:"Euler's Identity",tag:"Analysis",tex:"e^{i\\pi}+1=0",desc:"Unites in a single line the five most important constants in mathematics: 0, 1, π, e and i.",story:"Published by Leonhard Euler in 1748 in the Introductio in analysin infinitorum. Often called the most beautiful equation in all of mathematics for its economy and elegance."},
+  {id:2,title:"Pythagorean Theorem",tag:"Geometry",tex:"a^2+b^2=c^2",desc:"In a right triangle, the square of the hypotenuse equals the sum of the squares of the legs.",story:"Known to the Babylonians a thousand years before Pythagoras (6th c. BC), but the first documented formal proof in the West is credited to him and his school."},
+  {id:3,title:"Euler's Formula",tag:"Analysis",tex:"e^{i\\theta}=\\cos\\theta+i\\sin\\theta",desc:"Links the complex exponential to the trigonometric functions, the foundation of complex analysis.",story:"Proved by Euler in 1740. Richard Feynman called it 'Euler's jewel' and 'the most remarkable formula in mathematics'."},
+  {id:4,title:"Gaussian Integral",tag:"Analysis",tex:"\\int_{-\\infty}^{\\infty}e^{-x^2}\\,dx=\\sqrt{\\pi}",desc:"The area under the Gaussian bell curve equals exactly the square root of pi.",story:"Computed by Gauss and Laplace around 1800; it is the cornerstone of probability theory and statistics."},
+  {id:5,title:"Basel Problem",tag:"Series",tex:"\\sum_{n=1}^{\\infty}\\frac{1}{n^2}=\\frac{\\pi^2}{6}",desc:"The sum of the reciprocals of the squares converges to pi squared over six.",story:"Posed in 1650, it resisted for decades until Euler solved it in 1734 at just 28, making him famous across Europe."},
+  {id:6,title:"Fundamental Theorem of Calculus",tag:"Analysis",tex:"\\int_a^b f'(x)\\,dx=f(b)-f(a)",desc:"Differentiation and integration are inverse operations: it links area to rate of change.",story:"Developed independently by Newton and Leibniz in the late 1600s, sparking one of the most famous priority disputes in science."},
+  {id:7,title:"Euler Characteristic",tag:"Topology",tex:"V-E+F=2",desc:"For every convex polyhedron, vertices minus edges plus faces always equals two.",story:"Discovered by Euler in 1750; considered the birth of topology, the study of properties invariant under deformation."},
+  {id:8,title:"Schrödinger Equation",tag:"Physics",tex:"i\\hbar\\frac{\\partial\\psi}{\\partial t}=\\hat{H}\\psi",desc:"Governs the time evolution of the wave function of a quantum system.",story:"Formulated by Erwin Schrödinger in 1925; it won him the Nobel Prize in 1933 and founded wave quantum mechanics."},
+  {id:9,title:"Gauss's Law",tag:"Physics",tex:"\\oint \\vec{E}\\cdot d\\vec{A}=\\frac{Q}{\\varepsilon_0}",desc:"The flux of the electric field through a closed surface depends only on the enclosed charge.",story:"Formulated by Gauss in 1835, it is one of the four Maxwell equations that unified electricity and magnetism."},
+  {id:10,title:"Normal Distribution",tag:"Probability",tex:"f(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}\\,e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}",desc:"The bell curve that models countless natural and social phenomena.",story:"Introduced by de Moivre in 1733 and refined by Gauss; it lies at the heart of the central limit theorem."},
+  {id:11,title:"Golden Ratio",tag:"Numbers",tex:"\\varphi=\\frac{1+\\sqrt{5}}{2}",desc:"The proportion in which the whole is to the larger part as the larger is to the smaller.",story:"Studied by Euclid (300 BC); it fascinated Phidias, Leonardo and Kepler for its recurrence in art and nature."},
+  {id:12,title:"Stirling's Approximation",tag:"Series",tex:"n!\\sim\\sqrt{2\\pi n}\\left(\\frac{n}{e}\\right)^n",desc:"A remarkably accurate estimate of the factorial for large values of n.",story:"Published by James Stirling in 1730; indispensable in statistical physics and probability theory."},
+  {id:13,title:"Binomial Theorem",tag:"Algebra",tex:"(a+b)^n=\\sum_{k=0}^{n}\\binom{n}{k}a^{n-k}b^k",desc:"Expands the power of a binomial using the coefficients of Pascal's triangle.",story:"Generalized by Newton in 1665 even to non-integer exponents, a decisive step toward calculus."},
+  {id:14,title:"Riemann Zeta Function",tag:"Series",tex:"\\zeta(s)=\\sum_{n=1}^{\\infty}\\frac{1}{n^s}",desc:"A function that encodes the distribution of the prime numbers in the complex plane.",story:"Studied by Riemann in 1859; his hypothesis about its zeros is the most famous unsolved problem in mathematics."},
+  {id:15,title:"Pythagorean Trig Identity",tag:"Trigonometry",tex:"\\sin^2\\theta+\\cos^2\\theta=1",desc:"A direct consequence of the Pythagorean theorem applied to the unit circle.",story:"Its roots trace back to Greek and Indian astronomy; the word 'sine' comes from a mistranslated Arabic term."},
+  {id:16,title:"Definition of the Derivative",tag:"Analysis",tex:"f'(x)=\\lim_{h\\to 0}\\frac{f(x+h)-f(x)}{h}",desc:"The instantaneous slope of a curve, defined as the limit of the difference quotient.",story:"Formalized in the 1800s by Cauchy and Weierstrass, giving rigor to the intuitions of Newton and Leibniz."},
+  {id:17,title:"Bayes' Theorem",tag:"Probability",tex:"P(A\\mid B)=\\frac{P(B\\mid A)\\,P(A)}{P(B)}",desc:"Describes how to update the probability of a hypothesis in light of new evidence.",story:"Published posthumously in 1763 by Reverend Thomas Bayes; today it is the foundation of probabilistic machine learning."},
+  {id:18,title:"Mass-Energy Equivalence",tag:"Physics",tex:"E=mc^2",desc:"Mass and energy are manifestations of the same physical entity.",story:"Derived by Einstein in 1905, his miracle year; it transformed physics and opened the nuclear age."},
+  {id:19,title:"Fibonacci Sequence",tag:"Numbers",tex:"F_n=F_{n-1}+F_{n-2}",desc:"Each term is the sum of the two preceding ones; the ratio tends to the golden ratio.",story:"Introduced by Leonardo of Pisa in 1202 with the rabbit problem, in the Liber Abaci that spread Hindu-Arabic numerals across Europe."},
+  {id:20,title:"De Moivre's Formula",tag:"Analysis",tex:"(\\cos\\theta+i\\sin\\theta)^n=\\cos n\\theta+i\\sin n\\theta",desc:"Raising a complex number to a power is equivalent to rotating and scaling it.",story:"Stated by Abraham de Moivre in 1707, it anticipated Euler's formula and the geometric view of complex numbers."},
+  {id:21,title:"Fourier Transform",tag:"Analysis",tex:"\\hat{f}(\\xi)=\\int_{-\\infty}^{\\infty}f(x)\\,e^{-2\\pi i x\\xi}\\,dx",desc:"Decomposes a function into the frequencies that compose it.",story:"Developed by Joseph Fourier in 1822 while studying heat propagation; today it is everywhere, from digital audio to JPEG images."},
+  {id:22,title:"Universal Gravitation",tag:"Physics",tex:"F=G\\frac{m_1 m_2}{r^2}",desc:"Two masses attract with a force proportional to the product and inverse to the square of the distance.",story:"Published by Newton in the Principia of 1687; it explained both the falling of bodies and the motion of the planets."},
+  {id:23,title:"Shannon Entropy",tag:"Probability",tex:"H=-\\sum_i p_i\\log_2 p_i",desc:"Measures the average amount of information, or uncertainty, of a source.",story:"Defined by Claude Shannon in 1948, it founded information theory and the entire digital age."},
+  {id:24,title:"Euler's Number as a Limit",tag:"Analysis",tex:"e=\\lim_{n\\to\\infty}\\left(1+\\frac{1}{n}\\right)^n",desc:"The constant of continuous growth, the base of natural logarithms.",story:"Discovered by Jacob Bernoulli in 1683 while studying compound interest; named e by Euler."},
+  {id:25,title:"Geometric Series",tag:"Series",tex:"\\sum_{n=0}^{\\infty}r^n=\\frac{1}{1-r},\\quad |r|<1",desc:"An infinite sum of shrinking terms can yield a finite result.",story:"Already known to Archimedes (3rd c. BC), who used it to find the area under a parabola, anticipating integral calculus."},
+  {id:26,title:"Cauchy-Schwarz Inequality",tag:"Algebra",tex:"|\\langle u,v\\rangle|\\le \\lVert u\\rVert\\,\\lVert v\\rVert",desc:"Bounds the dot product of two vectors by the product of their lengths.",story:"Formulated by Cauchy in 1821 for sums and extended to integrals by Schwarz in 1888; ubiquitous in analysis and geometry."},
+  {id:27,title:"Quadratic Formula",tag:"Algebra",tex:"x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}",desc:"The two solutions of any quadratic equation.",story:"Equivalent methods were known to the Babylonians; the modern symbolic form comes from al-Khwarizmi's algebra (9th c.)."},
+  {id:28,title:"Gamma Function",tag:"Analysis",tex:"\\Gamma(n)=\\int_0^{\\infty}t^{n-1}e^{-t}\\,dt",desc:"Extends the factorial to real and complex numbers.",story:"Introduced by Euler in 1729 to interpolate factorials between integers; central in analysis and probability."},
+  {id:29,title:"Green's Theorem",tag:"Analysis",tex:"\\oint_C (P\\,dx+Q\\,dy)=\\iint_D\\left(\\frac{\\partial Q}{\\partial x}-\\frac{\\partial P}{\\partial y}\\right)dA",desc:"Relates an integral around a closed contour to an integral over the enclosed area.",story:"Published by George Green in 1828, a self-taught mathematician and son of a miller."},
+  {id:30,title:"Euler-Lagrange Equation",tag:"Physics",tex:"\\frac{\\partial L}{\\partial q}-\\frac{d}{dt}\\frac{\\partial L}{\\partial\\dot{q}}=0",desc:"Finds the paths that minimize the action, reformulating all of mechanics.",story:"Developed by Euler and Lagrange around 1755; the calculus of variations was born from the brachistochrone problem."},
+  {id:31,title:"Fermat's Last Theorem",tag:"Numbers",tex:"x^n+y^n=z^n\\ \\text{has no solutions}\\ (n>2)",desc:"No triple of positive integers satisfies the equation for exponents greater than two.",story:"Noted by Fermat in 1637 'I have a marvelous proof but the margin is too narrow'; proved only in 1994 by Andrew Wiles."},
+  {id:32,title:"Euler-Mascheroni Constant",tag:"Numbers",tex:"\\gamma=\\lim_{n\\to\\infty}\\left(\\sum_{k=1}^{n}\\frac{1}{k}-\\ln n\\right)",desc:"Measures the gap between the harmonic series and the natural logarithm.",story:"Introduced by Euler in 1734; it is still unknown whether it is rational or irrational, one of the great open mysteries."},
+  {id:33,title:"Euler Product",tag:"Numbers",tex:"\\zeta(s)=\\prod_{p\\ \\text{prime}}\\frac{1}{1-p^{-s}}",desc:"Connects the sum over all integers to the product over all prime numbers.",story:"Discovered by Euler in 1737; it reveals the deep link between analysis and the distribution of primes."},
+  {id:34,title:"Wave Equation",tag:"Physics",tex:"\\frac{\\partial^2 u}{\\partial t^2}=c^2\\nabla^2 u",desc:"Describes the propagation of sound, light and mechanical waves.",story:"Derived by d'Alembert in 1747 while studying the vibrating string; one of the first partial differential equations."},
+  {id:35,title:"Law of Cosines",tag:"Trigonometry",tex:"c^2=a^2+b^2-2ab\\cos\\gamma",desc:"Generalizes the Pythagorean theorem to any triangle.",story:"Present in Euclid's Elements in geometric form; the trigonometric formulation is due to the astronomer al-Battani (10th c.)."},
+  {id:36,title:"Binomial Coefficient",tag:"Combinatorics",tex:"\\binom{n}{k}=\\frac{n!}{k!\\,(n-k)!}",desc:"Counts the number of ways to choose k objects from a set of n.",story:"The triangle of coefficients was known in China, Persia and India centuries before Pascal, who studied it in 1654."},
+  {id:37,title:"AM-GM Inequality",tag:"Algebra",tex:"\\sqrt{ab}\\le\\frac{a+b}{2}",desc:"The geometric mean of two numbers never exceeds the arithmetic mean.",story:"Known since Greek antiquity; a special case of the AM-GM inequality, a favorite tool in mathematical olympiads."},
+  {id:38,title:"Volume of a Sphere",tag:"Geometry",tex:"V=\\frac{4}{3}\\pi r^3",desc:"The space enclosed by a spherical surface of radius r.",story:"Computed by Archimedes in the 3rd c. BC; he was so proud of it that he had the figure carved on his tomb."},
+  {id:39,title:"Stokes' Theorem",tag:"Analysis",tex:"\\int_{\\partial\\Sigma}\\omega=\\int_{\\Sigma}d\\omega",desc:"Unifies the gradient, divergence and Green's theorems into a single formula.",story:"Formulated in general form by Élie Cartan; the name honors George Stokes, who set it as an exam problem at Cambridge in 1854."},
+  {id:40,title:"Leibniz Series for π",tag:"Series",tex:"\\frac{\\pi}{4}=1-\\frac{1}{3}+\\frac{1}{5}-\\frac{1}{7}+\\cdots",desc:"Pi emerges from a simple alternating sum of odd fractions.",story:"Discovered by Leibniz in 1676 and, independently, by the Indian mathematician Madhava as early as the 14th century."},
+  {id:41,title:"Kepler's Third Law",tag:"Geometry",tex:"\\frac{T^2}{a^3}=\\text{constant}",desc:"The square of the orbital period is proportional to the cube of the semi-major axis.",story:"Published by Kepler in 1619 after years of analyzing Tycho Brahe's data; it inspired Newton's gravitation."},
+  {id:42,title:"Definition of π",tag:"Geometry",tex:"\\pi=\\frac{C}{d}",desc:"The constant ratio between the circumference and the diameter of any circle.",story:"Approximated by Archimedes between 3.1408 and 3.1429; the letter π was adopted by William Jones in 1706 and popularized by Euler."},
+  {id:43,title:"Logarithm of a Product",tag:"Algebra",tex:"\\log(ab)=\\log a+\\log b",desc:"Logarithms turn multiplications into additions.",story:"A property exploited by Napier in 1614 to invent logarithms, which halved the labor of astronomers."},
+  {id:44,title:"2×2 Determinant",tag:"Algebra",tex:"\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}=ad-bc",desc:"Measures the scaling factor of area under a linear transformation.",story:"Determinants emerged in the 1600s with Seki in Japan and Leibniz in Europe to solve linear systems."},
+  {id:45,title:"Intercept Theorem",tag:"Geometry",tex:"\\frac{AB}{AC}=\\frac{A'B'}{A'C'}",desc:"A pencil of parallel lines cuts two transversals into proportional segments.",story:"Attributed to Thales of Miletus (6th c. BC), who legend says measured the height of the pyramids using shadows."},
+  {id:46,title:"Ohm's Law",tag:"Physics",tex:"V=IR",desc:"The voltage across a conductor is the product of current and resistance.",story:"Formulated by Georg Ohm in 1827; initially ridiculed, it became the foundation of electrical engineering."},
+  {id:47,title:"Complementary Probability",tag:"Probability",tex:"P(A^c)=1-P(A)",desc:"The probability that an event does not happen is one minus the probability that it does.",story:"A consequence of Kolmogorov's 1933 axioms, which gave probability its rigorous foundation."},
+  {id:48,title:"Triangle Inequality",tag:"Geometry",tex:"\\lVert a+b\\rVert\\le\\lVert a\\rVert+\\lVert b\\rVert",desc:"The length of one side never exceeds the sum of the other two.",story:"Present in Euclid's Elements; it is the axiom that defines every modern metric space."},
+  {id:49,title:"Wallis Product",tag:"Series",tex:"\\frac{\\pi}{2}=\\prod_{n=1}^{\\infty}\\frac{4n^2}{4n^2-1}",desc:"Pi expressed as an infinite product of rational fractions.",story:"Discovered by John Wallis in 1656 without the use of calculus, an astonishing result for its time."},
+  {id:50,title:"Area of a Circle",tag:"Geometry",tex:"A=\\pi r^2",desc:"The surface enclosed by a circle of radius r.",story:"Proved by Archimedes with the method of exhaustion, the ancestor of the integral, by inscribing polygons in the circle."},
+  {id:51,title:"Central Limit Theorem",tag:"Probability",tex:"\\frac{\\bar{X}_n-\\mu}{\\sigma/\\sqrt{n}}\\xrightarrow{d}\\mathcal{N}(0,1)",desc:"The mean of many independent variables tends to be normally distributed.",story:"Stated by Laplace in 1810 and made rigorous by Lyapunov in 1901; it explains why the normal curve is everywhere."},
+  {id:52,title:"Cassini's Identity",tag:"Numbers",tex:"F_{n-1}F_{n+1}-F_n^2=(-1)^n",desc:"A surprising regularity in the products of Fibonacci numbers.",story:"Discovered by the astronomer Cassini in 1680; it underlies the famous missing-square geometric paradox."},
+  {id:53,title:"Heron's Formula",tag:"Geometry",tex:"A=\\sqrt{s(s-a)(s-b)(s-c)}",desc:"Computes the area of a triangle from its sides alone, with s the semiperimeter.",story:"Attributed to Heron of Alexandria (1st c.), though probably known already to Archimedes."},
+  {id:54,title:"Divergence of the Harmonic Series",tag:"Series",tex:"\\sum_{n=1}^{\\infty}\\frac{1}{n}=\\infty",desc:"The sum of the reciprocals of the integers grows without bound, though ever so slowly.",story:"Proved by Nicole Oresme as early as the 14th century with an elegant grouping of the terms."},
+  {id:55,title:"Uncertainty Principle",tag:"Physics",tex:"\\Delta x\\,\\Delta p\\ge\\frac{\\hbar}{2}",desc:"One cannot know both position and momentum with arbitrary precision.",story:"Formulated by Werner Heisenberg in 1927; one of the most revolutionary principles of 20th-century physics."},
+  {id:56,title:"Snell's Law",tag:"Physics",tex:"n_1\\sin\\theta_1=n_2\\sin\\theta_2",desc:"Describes how light refracts when passing between different media.",story:"Discovered by Ibn Sahl in 984, rediscovered by Snell in 1621; it explains lenses, prisms and rainbows."},
+  {id:57,title:"Pick's Theorem",tag:"Geometry",tex:"A=I+\\frac{B}{2}-1",desc:"The area of a lattice polygon from its interior points I and boundary points B.",story:"Proved by Georg Pick in 1899; a gem linking geometry and number theory."},
+  {id:58,title:"Jensen's Inequality",tag:"Analysis",tex:"f(\\mathbb{E}[X])\\le\\mathbb{E}[f(X)]",desc:"For convex functions, the function of the mean does not exceed the mean of the function.",story:"Proved by Johan Jensen in 1906; a fundamental tool in analysis, probability and information theory."},
+  {id:59,title:"Cauchy Integral Formula",tag:"Analysis",tex:"f(a)=\\frac{1}{2\\pi i}\\oint_C\\frac{f(z)}{z-a}\\,dz",desc:"The value of a holomorphic function is determined by its values on the boundary.",story:"Published by Cauchy in 1831; one of the most powerful and surprising results in complex analysis."},
+  {id:60,title:"RSA Encryption",tag:"Numbers",tex:"c=m^e\\bmod n",desc:"The public-key encryption that protects digital communications.",story:"Devised by Rivest, Shamir and Adleman in 1977; its security rests on the difficulty of factoring large numbers."},
+  {id:61,title:"Heat Equation",tag:"Physics",tex:"\\frac{\\partial u}{\\partial t}=\\alpha\\nabla^2 u",desc:"Describes how heat diffuses through a medium over time.",story:"Introduced by Fourier in 1822; its study gave birth to harmonic analysis."},
+  {id:62,title:"Generating Function",tag:"Combinatorics",tex:"G(x)=\\sum_{n=0}^{\\infty}a_n x^n",desc:"Encodes an entire sequence in the coefficients of a power series.",story:"A tool developed by Euler and refined by Laplace; it turns combinatorial problems into algebra."},
+  {id:63,title:"Fermat's Little Theorem",tag:"Numbers",tex:"a^p\\equiv a\\pmod{p}",desc:"For any prime p, raising to the power p leaves the residue unchanged modulo p.",story:"Stated by Fermat in 1640; the basis of primality tests and modern cryptography."},
+  {id:64,title:"Vandermonde's Identity",tag:"Combinatorics",tex:"\\binom{m+n}{r}=\\sum_{k=0}^{r}\\binom{m}{k}\\binom{n}{r-k}",desc:"Relates the binomial coefficients of a sum to those of its parts.",story:"Known to Zhu Shijie in China in 1303, rediscovered by Vandermonde in the 1700s."},
+  {id:65,title:"The Lagrangian",tag:"Physics",tex:"L=T-V",desc:"The difference between kinetic and potential energy, the core of analytical mechanics.",story:"Introduced by Lagrange in 1788 in the Mécanique analytique, an work famous for containing not a single diagram."},
+  {id:66,title:"Wilson's Theorem",tag:"Numbers",tex:"(p-1)!\\equiv -1\\pmod{p}",desc:"Characterizes prime numbers through the factorial of their predecessor.",story:"Conjectured by Wilson and proved by Lagrange in 1771, though already known to al-Haytham in the 10th century."},
+  {id:67,title:"Partition Function",tag:"Combinatorics",tex:"p(n)\\sim\\frac{1}{4n\\sqrt{3}}e^{\\pi\\sqrt{2n/3}}",desc:"How many ways an integer can be written as a sum of positive integers.",story:"Asymptotic found by Hardy and Ramanujan in 1918, fruit of one of the most celebrated collaborations in mathematics."},
+  {id:68,title:"Markov's Inequality",tag:"Probability",tex:"P(X\\ge a)\\le\\frac{\\mathbb{E}[X]}{a}",desc:"Bounds the probability that a positive variable exceeds a threshold.",story:"Formalized by Andrey Markov in the late 1800s; the basis of finer inequalities such as Chebyshev's."},
+  {id:69,title:"Navier-Stokes Equation",tag:"Physics",tex:"\\rho\\left(\\frac{\\partial \\vec{v}}{\\partial t}+\\vec{v}\\cdot\\nabla\\vec{v}\\right)=-\\nabla p+\\mu\\nabla^2\\vec{v}+\\vec{f}",desc:"Governs the motion of viscous fluids, from air over a wing to blood.",story:"Developed between 1822 and 1845; the existence of smooth solutions is one of the million-dollar Millennium Problems."},
+  {id:70,title:"Sum of the First n Integers",tag:"Series",tex:"\\sum_{k=1}^{n}k=\\frac{n(n+1)}{2}",desc:"The sum of the first n integers is the product of n and its successor, divided by two.",story:"Legend says the young Gauss rediscovered it in seconds at school to add the numbers from 1 to 100."},
+  {id:71,title:"Fine-Structure Constant",tag:"Physics",tex:"\\alpha=\\frac{e^2}{4\\pi\\varepsilon_0\\hbar c}\\approx\\frac{1}{137}",desc:"A pure number measuring the strength of the electromagnetic interaction.",story:"Introduced by Sommerfeld in 1916; its value near 1/137 has fascinated generations of physicists, including Feynman."},
+  {id:72,title:"Infinitude of Primes",tag:"Numbers",tex:"|\\{p:\\,p\\ \\text{prime}\\}|=\\infty",desc:"The prime numbers are infinite.",story:"Proved by Euclid (300 BC) with a proof by contradiction that remains among the most elegant in all of mathematics."},
+  {id:73,title:"Arc Length",tag:"Analysis",tex:"L=\\int_a^b\\sqrt{1+\\left(\\frac{dy}{dx}\\right)^2}\\,dx",desc:"Computes the length of a curve through integration.",story:"Made possible by Newton and Leibniz's calculus; 'rectifying' curves had been unsolved since antiquity."},
+  {id:74,title:"Bolzano's Theorem",tag:"Analysis",tex:"f(a)f(b)<0\\Rightarrow\\exists c:\\,f(c)=0",desc:"A continuous function that changes sign must vanish in between.",story:"Proved by Bernard Bolzano in 1817, a pioneer of rigor in analysis even before Cauchy."},
+  {id:75,title:"Logarithmic Spiral",tag:"Geometry",tex:"r=ae^{b\\theta}",desc:"A spiral that keeps its shape at every scale, found in shells and galaxies.",story:"Studied by Bernoulli, who called it spira mirabilis and wished it carved on his tomb."},
+  {id:76,title:"Black-Scholes Equation",tag:"Finance",tex:"\\frac{\\partial V}{\\partial t}+\\frac{1}{2}\\sigma^2 S^2\\frac{\\partial^2 V}{\\partial S^2}+rS\\frac{\\partial V}{\\partial S}-rV=0",desc:"Determines the fair price of a financial option over time.",story:"Published in 1973; it earned the Nobel Prize in Economics in 1997 and transformed the world's financial markets."},
+  {id:77,title:"Lagrange's Theorem (Groups)",tag:"Algebra",tex:"|H|\\ \\text{divides}\\ |G|",desc:"The order of a subgroup always divides the order of the group.",story:"A foundation of group theory, developed in the 1800s by Galois, Cauchy and Cayley."},
+  {id:78,title:"Euler's Formula for Planar Graphs",tag:"Topology",tex:"v-e+f=2",desc:"For every connected planar graph, vertices minus edges plus regions equals two.",story:"An extension of the polyhedron relation; a pillar of graph theory born with the Königsberg bridges problem."},
+  {id:79,title:"Laplace Transform",tag:"Analysis",tex:"F(s)=\\int_0^{\\infty}f(t)e^{-st}\\,dt",desc:"Turns differential equations into algebraic ones, easier to solve.",story:"Developed by Laplace in 1785; indispensable in control engineering and electronics."},
+  {id:80,title:"Cantor's Theorem",tag:"Set Theory",tex:"|A|<|\\mathcal{P}(A)|",desc:"The power set always has strictly greater cardinality.",story:"Proved by Georg Cantor in 1891; it revealed the existence of infinities of different sizes, scandalizing his contemporaries."},
+  {id:81,title:"Catalan Numbers",tag:"Combinatorics",tex:"C_n=\\frac{1}{n+1}\\binom{2n}{n}",desc:"They count trees, parenthesizations and triangulations: they appear everywhere in combinatorics.",story:"Studied by Euler in 1751 on the problem of triangulating polygons, later by Eugène Catalan."},
+  {id:82,title:"Coulomb's Law",tag:"Physics",tex:"F=k\\frac{q_1 q_2}{r^2}",desc:"The force between two electric charges, analogous to gravitation.",story:"Measured by Charles-Augustin de Coulomb in 1785 with a refined torsion balance."},
+  {id:83,title:"Dirichlet Eta Function",tag:"Series",tex:"\\eta(s)=\\sum_{n=1}^{\\infty}\\frac{(-1)^{n-1}}{n^s}",desc:"The alternating version of the zeta function, convergent on a wider region.",story:"Used by Riemann to analytically continue the zeta function; it links alternating series and prime numbers."},
+  {id:84,title:"Rolle's Theorem",tag:"Analysis",tex:"f(a)=f(b)\\Rightarrow\\exists c:\\,f'(c)=0",desc:"Between two points of equal value, a differentiable function has a horizontal tangent.",story:"Proved by Michel Rolle in 1691; a special case of Lagrange's mean value theorem."},
+  {id:85,title:"Logistic Map",tag:"Dynamics",tex:"x_{n+1}=r x_n(1-x_n)",desc:"A simple recurrence that generates chaotic behavior as r grows.",story:"Made famous by Robert May in 1976; it became the symbol of chaos theory and deterministic unpredictability."},
+  {id:86,title:"Parseval's Identity",tag:"Analysis",tex:"\\int|f(x)|^2\\,dx=\\sum_n|c_n|^2",desc:"The energy of a signal is conserved when passing to the frequency domain.",story:"Stated by Marc-Antoine Parseval in 1799; fundamental in signal processing."},
+  {id:87,title:"Planck Relation",tag:"Physics",tex:"E=h\\nu",desc:"The energy of a photon is proportional to its frequency.",story:"Introduced by Max Planck in 1900 to explain black-body radiation; it marked the birth of quantum physics."},
+  {id:88,title:"Ramsey's Theorem",tag:"Combinatorics",tex:"R(3,3)=6",desc:"In any group of six people, three all know each other or three are mutual strangers.",story:"Proved by Frank Ramsey in 1930; it shows that complete order is inevitable in large enough structures."},
+  {id:89,title:"Euler-Maclaurin Formula",tag:"Series",tex:"\\sum_{k=a}^{b}f(k)\\approx\\int_a^b f(x)\\,dx+\\frac{f(a)+f(b)}{2}+\\cdots",desc:"Connects discrete sums and continuous integrals with great precision.",story:"Developed independently by Euler and Maclaurin around 1735; a powerful tool of numerical computation."},
+  {id:90,title:"Isoperimetric Inequality",tag:"Geometry",tex:"4\\pi A\\le P^2",desc:"Among all shapes of given perimeter, the circle encloses the maximum area.",story:"Intuited in the legend of Dido and Carthage; proved rigorously only in the 1800s by Weierstrass."},
+  {id:91,title:"Noether's Theorem",tag:"Physics",tex:"\\text{symmetry}\\Leftrightarrow\\text{conservation law}",desc:"Every continuous symmetry of a system corresponds to a conserved quantity.",story:"Proved by Emmy Noether in 1918; one of the most profound results in theoretical physics."},
+  {id:92,title:"Complex Logarithm",tag:"Analysis",tex:"\\ln(re^{i\\theta})=\\ln r+i\\theta",desc:"Extends the logarithm to complex numbers, with multiple values.",story:"Clarified by Euler after a heated debate with Bernoulli over the logarithm of negative numbers."},
+  {id:93,title:"Brahmagupta's Formula",tag:"Geometry",tex:"A=\\sqrt{(s-a)(s-b)(s-c)(s-d)}",desc:"The area of a cyclic quadrilateral from its four sides.",story:"Discovered by the Indian mathematician Brahmagupta in 628, it generalizes Heron's formula."},
+  {id:94,title:"Exponential Series",tag:"Series",tex:"e^x=\\sum_{n=0}^{\\infty}\\frac{x^n}{n!}",desc:"The exponential as an infinite sum of powers, valid for every x.",story:"Developed by Newton and formalized by Euler; the basis of the most important function in analysis."},
+  {id:95,title:"Bézout's Identity",tag:"Numbers",tex:"ax+by=\\gcd(a,b)",desc:"The greatest common divisor can be written as an integer linear combination.",story:"Attributed to Étienne Bézout in the 1700s, though the algorithm dates to Euclid; a cornerstone of modular arithmetic."},
+  {id:96,title:"Four Color Theorem",tag:"Topology",tex:"\\chi(\\text{planar map})\\le 4",desc:"Four colors suffice to color any map so that no neighboring regions share a color.",story:"Conjectured in 1852, it became in 1976 the first major theorem proved with the help of a computer."},
+  {id:97,title:"Gaussian Curvature",tag:"Geometry",tex:"K=\\kappa_1\\kappa_2",desc:"An intrinsic measure of how much a surface deviates from being flat.",story:"Defined in Gauss's Theorema Egregium of 1827, which showed it is independent of the embedding in space."},
+  {id:98,title:"Poisson Distribution",tag:"Probability",tex:"P(k)=\\frac{\\lambda^k e^{-\\lambda}}{k!}",desc:"Models the number of rare events in a fixed interval of time or space.",story:"Introduced by Siméon Poisson in 1837; famous for describing deaths by horse-kick in the Prussian army."},
+  {id:99,title:"Euler's Fluid Equation",tag:"Physics",tex:"\\frac{\\partial\\vec{v}}{\\partial t}+(\\vec{v}\\cdot\\nabla)\\vec{v}=-\\frac{1}{\\rho}\\nabla p",desc:"Describes the motion of an ideal, inviscid fluid.",story:"Derived by Euler in 1757; the first mathematical model of fluid dynamics, ancestor of Navier-Stokes."},
+  {id:100,title:"Graham's Number",tag:"Numbers",tex:"G=g_{64},\\quad g_1=3\\uparrow\\uparrow\\uparrow\\uparrow 3",desc:"A number so vast it cannot be written within the observable universe.",story:"Defined by Ronald Graham in the 1970s, it was long the largest number ever used in a serious proof."},
+];
+
+// Pastel background per category (front of card)
+const TAG_BG = {
+  "Analysis":     "linear-gradient(168deg,#ffffff 0%,#eef0ff 55%,#e3e6ff 100%)",
+  "Geometry":     "linear-gradient(168deg,#ffffff 0%,#eafff4 55%,#d6f7e6 100%)",
+  "Series":       "linear-gradient(168deg,#ffffff 0%,#fff3e6 55%,#ffe6cc 100%)",
+  "Topology":     "linear-gradient(168deg,#ffffff 0%,#fdeeff 55%,#f3d9fb 100%)",
+  "Physics":      "linear-gradient(168deg,#ffffff 0%,#e8f6ff 55%,#cfeaff 100%)",
+  "Probability":  "linear-gradient(168deg,#ffffff 0%,#fff0f4 55%,#ffd9e4 100%)",
+  "Numbers":      "linear-gradient(168deg,#ffffff 0%,#fffbe6 55%,#fff0bf 100%)",
+  "Algebra":      "linear-gradient(168deg,#ffffff 0%,#eafdff 55%,#cdf3f7 100%)",
+  "Trigonometry": "linear-gradient(168deg,#ffffff 0%,#f3f0ff 55%,#e2dbff 100%)",
+  "Combinatorics":"linear-gradient(168deg,#ffffff 0%,#fff0ea 55%,#ffdccb 100%)",
+  "Finance":      "linear-gradient(168deg,#ffffff 0%,#eefcf0 55%,#cff0d6 100%)",
+  "Set Theory":   "linear-gradient(168deg,#ffffff 0%,#f0f5ff 55%,#dbe6ff 100%)",
+  "Dynamics":     "linear-gradient(168deg,#ffffff 0%,#fff2fb 55%,#ffd6f0 100%)"
+};
+const TAG_ACCENT = {
+  "Analysis":"#7b78e0","Geometry":"#3fb98a","Series":"#f0913a","Topology":"#c061d6",
+  "Physics":"#3d96d6","Probability":"#ec6a92","Numbers":"#d6a72a","Algebra":"#27b4c2",
+  "Trigonometry":"#7a6ae0","Combinatorics":"#e87545","Finance":"#3aaf55","Set Theory":"#5a7fd6",
+  "Dynamics":"#dd5fb0"
+};
+// Wikipedia English article slugs (path after /wiki/). Verified/curated for ambiguous cases.
+const WIKI = {
+  1:"Euler's_identity",
+  2:"Pythagorean_theorem",
+  3:"Euler's_formula",
+  4:"Gaussian_integral",
+  5:"Basel_problem",
+  6:"Fundamental_theorem_of_calculus",
+  7:"Euler_characteristic",
+  8:"Schrödinger_equation",
+  9:"Gauss's_law",
+  10:"Normal_distribution",
+  11:"Golden_ratio",
+  12:"Stirling's_approximation",
+  13:"Binomial_theorem",
+  14:"Riemann_zeta_function",
+  15:"Pythagorean_trigonometric_identity",
+  16:"Derivative",
+  17:"Bayes'_theorem",
+  18:"Mass–energy_equivalence",
+  19:"Fibonacci_sequence",
+  20:"De_Moivre's_formula",
+  21:"Fourier_transform",
+  22:"Newton's_law_of_universal_gravitation",
+  23:"Entropy_(information_theory)",
+  24:"E_(mathematical_constant)",
+  25:"Geometric_series",
+  26:"Cauchy–Schwarz_inequality",
+  27:"Quadratic_formula",
+  28:"Gamma_function",
+  29:"Green's_theorem",
+  30:"Euler–Lagrange_equation",
+  31:"Fermat's_Last_Theorem",
+  32:"Euler's_constant",
+  33:"Euler_product",
+  34:"Wave_equation",
+  35:"Law_of_cosines",
+  36:"Binomial_coefficient",
+  37:"AM–GM_inequality",
+  38:"Sphere",
+  39:"Stokes'_theorem",
+  40:"Leibniz_formula_for_π",
+  41:"Kepler's_laws_of_planetary_motion",
+  42:"Pi",
+  43:"Logarithm",
+  44:"Determinant",
+  45:"Intercept_theorem",
+  46:"Ohm's_law",
+  47:"Complementary_event",
+  48:"Triangle_inequality",
+  49:"Wallis_product",
+  50:"Area_of_a_circle",
+  51:"Central_limit_theorem",
+  52:"Cassini_and_Catalan_identities",
+  53:"Heron's_formula",
+  54:"Harmonic_series_(mathematics)",
+  55:"Uncertainty_principle",
+  56:"Snell's_law",
+  57:"Pick's_theorem",
+  58:"Jensen's_inequality",
+  59:"Cauchy's_integral_formula",
+  60:"RSA_(cryptosystem)",
+  61:"Heat_equation",
+  62:"Generating_function",
+  63:"Fermat's_little_theorem",
+  64:"Vandermonde's_identity",
+  65:"Lagrangian_mechanics",
+  66:"Wilson's_theorem",
+  67:"Partition_function_(number_theory)",
+  68:"Markov's_inequality",
+  69:"Navier–Stokes_equations",
+  70:"1_+_2_+_3_+_4_+_⋯",
+  71:"Fine-structure_constant",
+  72:"Euclid's_theorem",
+  73:"Arc_length",
+  74:"Intermediate_value_theorem",
+  75:"Logarithmic_spiral",
+  76:"Black–Scholes_equation",
+  77:"Lagrange's_theorem_(group_theory)",
+  78:"Planar_graph",
+  79:"Laplace_transform",
+  80:"Cantor's_theorem",
+  81:"Catalan_number",
+  82:"Coulomb's_law",
+  83:"Dirichlet_eta_function",
+  84:"Rolle's_theorem",
+  85:"Logistic_map",
+  86:"Parseval's_theorem",
+  87:"Planck_relation",
+  88:"Ramsey's_theorem",
+  89:"Euler–Maclaurin_formula",
+  90:"Isoperimetric_inequality",
+  91:"Noether's_theorem",
+  92:"Complex_logarithm",
+  93:"Brahmagupta's_formula",
+  94:"Exponential_function",
+  95:"Bézout's_identity",
+  96:"Four_color_theorem",
+  97:"Gaussian_curvature",
+  98:"Poisson_distribution",
+  99:"Euler_equations_(fluid_dynamics)",
+  100:"Graham's_number"
+};
+function wikiURL(id){
+  // Use Wikipedia's search "go" behaviour: an exact title (or any redirect to it)
+  // resolves straight to the article; anything else lands on relevant search results.
+  // This makes links robust even if a slug is slightly off — never a dead page.
+  var title = WIKI[id].replace(/_/g, " ");
+  return "https://en.wikipedia.org/w/index.php?title=Special:Search&go=Go&search="
+         + encodeURIComponent(title);
+}
+const TAGS = ["All", ...Array.from(new Set(FORMULAS.map(f=>f.tag)))];
+let activeTag = "All";
+let mode = "study";
+let deck = [];
+let index = 0;
+let flipped = false;
+const known = {};
+// quiz state
+let quizAnswered = false;
+let qScore = 0, qDone = 0;
+
+const el = id => document.getElementById(id);
+const card = el('card');
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function baseList(){
+  return activeTag==="All" ? FORMULAS.slice() : FORMULAS.filter(f=>f.tag===activeTag);
+}
+function rebuildDeck(forceShuffle){
+  // Study + "All": order by fame (id order, most famous first).
+  // Any specific category: keep fame order within the category.
+  // Quiz mode, or the shuffle button: randomized.
+  const wantRandom = forceShuffle || mode==="quiz";
+  deck = baseList().sort((a,b)=>a.id-b.id);
+  if(wantRandom) shuffle(deck);
+  index = 0;
+  flipped = false;
+  if(card) card.classList.remove('flip');
+  if(mode==="study") renderStudy(); else newQuestion();
+}
+
+function buildTags(){
+  const c = el('tags'); c.innerHTML='';
+  TAGS.forEach(t=>{
+    const b=document.createElement('button');
+    b.className='tag'+(t===activeTag?' on':'');
+    b.textContent=t;
+    b.onclick=()=>{activeTag=t;buildTags();rebuildDeck();};
+    c.appendChild(b);
+  });
+}
+
+function applyTheme(tag){
+  const acc = TAG_ACCENT[tag] || '#8b6fd6';
+  document.documentElement.style.setProperty('--cardAccent', acc);
+}
+
+function updateProgress(){
+  const n = Object.values(known).filter(Boolean).length;
+  el('pct').textContent = n+' reviewed';
+  el('fill').style.width = (n/FORMULAS.length*100)+'%';
+}
+
+function typeset(node){
+  if(window.MathJax && MathJax.typesetPromise){
+    MathJax.typesetClear && MathJax.typesetClear([node]);
+    MathJax.typesetPromise([node]).catch(()=>{});
+  }
+}
+
+/* ---------- STUDY ---------- */
+function renderStudy(){
+  const f = deck[index];
+  const bg = TAG_BG[f.tag] || 'linear-gradient(168deg,#ffffff,#f4f7ff)';
+  el('front').style.background = bg;
+  applyTheme(f.tag);
+  el('idx').textContent = String(f.id).padStart(2,'0');
+  el('pill').textContent = f.tag;
+  el('ctitle').textContent = f.title;
+  el('math').innerHTML = '$$'+f.tex+'$$';
+  el('btitle').textContent = f.title;
+  el('bmini').textContent = f.tag;
+  el('bdesc').textContent = f.desc;
+  el('bstory').textContent = f.story;
+  el('bwiki').href = wikiURL(f.id);
+  el('badge').textContent = known[f.id] ? '✦ reviewed' : '';
+  const kbtn = el('know');
+  kbtn.textContent = known[f.id] ? '✦ Reviewed' : 'Mark reviewed';
+  kbtn.classList.toggle('on', !!known[f.id]);
+  el('counter').textContent = (index+1)+' of '+deck.length;
+  updateProgress();
+  typeset(el('math'));
+}
+function go(dir){
+  flipped=false; card.classList.remove('flip');
+  index=(index+dir+deck.length)%deck.length;
+  renderStudy();
+}
+
+/* ---------- QUIZ ---------- */
+function newQuestion(){
+  quizAnswered=false;
+  const f = deck[index];
+  applyTheme(f.tag);
+  el('qcard').style.background = TAG_BG[f.tag] || 'linear-gradient(168deg,#ffffff,#f4f7ff)';
+  el('qidx').textContent = String(f.id).padStart(2,'0');
+  el('qpill').textContent = f.tag;
+  el('qmath').innerHTML = '$$'+f.tex+'$$';
+  // build 4 options: correct + 3 random distractors from full set
+  const pool = FORMULAS.filter(x=>x.id!==f.id);
+  shuffle(pool);
+  const opts = shuffle([f, pool[0], pool[1], pool[2]]);
+  const box = el('qoptions'); box.innerHTML='';
+  opts.forEach(o=>{
+    const b=document.createElement('button');
+    b.className='opt';
+    b.textContent=o.title;
+    b.onclick=()=>answer(b,o,f,box);
+    box.appendChild(b);
+  });
+  el('qfeed').textContent='';
+  el('qcounter').textContent=(index+1)+' of '+deck.length;
+  el('qscore').textContent='Score '+qScore+' / '+qDone;
+  typeset(el('qmath'));
+}
+function answer(btn,chosen,correct,box){
+  if(quizAnswered) return;
+  quizAnswered=true; qDone++;
+  [...box.children].forEach(c=>c.classList.add('dim'));
+  if(chosen.id===correct.id){
+    qScore++;
+    btn.classList.remove('dim'); btn.classList.add('correct');
+    el('qfeed').style.color='#1f7a55';
+    el('qfeed').textContent='✓ Correct';
+    known[correct.id]=true; updateProgress();
+  }else{
+    btn.classList.remove('dim'); btn.classList.add('wrong');
+    [...box.children].forEach(c=>{if(c.textContent===correct.title){c.classList.remove('dim');c.classList.add('correct');}});
+    el('qfeed').style.color='#c2426a';
+    el('qfeed').textContent='✗ It was: '+correct.title;
+  }
+  el('qscore').textContent='Score '+qScore+' / '+qDone;
+}
+function quizNext(){
+  index=(index+1)%deck.length;
+  newQuestion();
+}
+
+/* ---------- MODE SWITCH ---------- */
+function setMode(m){
+  mode=m;
+  el('mStudy').classList.toggle('on', m==="study");
+  el('mQuiz').classList.toggle('on', m==="quiz");
+  el('studyView').style.display = m==="study" ? "" : "none";
+  el('quizView').style.display  = m==="quiz" ? "" : "none";
+  el('sub').textContent = m==="study"
+    ? "Tap a card for the story · swipe to move on"
+    : "Identify the formula · tap an answer";
+  rebuildDeck();
+}
+
+/* ---------- EVENTS ---------- */
+card.onclick=()=>{flipped=!flipped;card.classList.toggle('flip',flipped);};
+card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click();}};
+el('prev').onclick=()=>go(-1);
+el('next').onclick=()=>go(1);
+el('know').onclick=()=>{const f=deck[index];known[f.id]=!known[f.id];renderStudy();};
+el('shuffle').onclick=()=>rebuildDeck(true);
+el('qnext').onclick=quizNext;
+el('qshuffle').onclick=()=>{qScore=0;qDone=0;rebuildDeck(true);};
+el('mStudy').onclick=()=>setMode("study");
+el('mQuiz').onclick=()=>setMode("quiz");
+
+let sx=null;
+card.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
+card.addEventListener('touchend',e=>{
+  if(sx===null)return;
+  const dx=e.changedTouches[0].clientX-sx;
+  if(Math.abs(dx)>55) go(dx<0?1:-1);
+  sx=null;
+});
+document.addEventListener('keydown',e=>{
+  if(mode!=="study")return;
+  if(e.key==='ArrowLeft')go(-1);
+  if(e.key==='ArrowRight')go(1);
+});
+
+/* ---------- INIT ---------- */
+buildTags();
+rebuildDeck();   // Study + All → fame order (most famous first)
+window.addEventListener('load',()=>{
+  if(window.MathJax && MathJax.startup) MathJax.startup.promise.then(()=>{ mode==="study"?renderStudy():newQuestion(); });
+});
+</script>
+</body>
+</html>
